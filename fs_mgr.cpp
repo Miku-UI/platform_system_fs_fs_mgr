@@ -2085,7 +2085,7 @@ static bool PrepareZramBackingDevice(off64_t size) {
 
     ConfigureIoScheduler(loop_device);
 
-    if (auto ret = ConfigureQueueDepth(loop_device, "/"); !ret.ok()) {
+    if (auto ret = ConfigureQueueDepth(loop_device, "/"); !ret.has_value()) {
         LOG(DEBUG) << "Failed to config queue depth: " << ret.error().message();
     }
 

@@ -105,7 +105,7 @@ Return InitializeKernelCow(const std::string& device) {
     // By looking at the current implementation, the CoW file is treated as:
     // - a _NEW_ snapshot if its first 32 bits are zero, so the newly created
     // dm-snapshot device will look like a perfect copy of the origin device;
-    // - an _EXISTING_ snapshot if the first 32 bits are equal to a
+    // - an _EXISTING_ snapshot if its first 32 bits are equal to a
     // kernel-specified magic number and the CoW file metadata is set as valid,
     // so it can be used to resume the last state of a snapshot device;
     // - an _INVALID_ snapshot otherwise.
